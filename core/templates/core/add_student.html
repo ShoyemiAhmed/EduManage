@@ -1,0 +1,192 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register Student | EduManage</title>
+
+    <link rel="stylesheet" href="{% static 'core/style.css' %}">
+
+    <style>
+        .student-form {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 8px !important;
+            width: 100%;
+            max-width: 650px;
+        }
+
+        .student-form .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin-bottom: 12px;
+        }
+
+        .student-form label {
+            display: block !important;
+            font-size: 14px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .student-form input,
+        .student-form select,
+        .student-form textarea {
+            display: block !important;
+            width: 100% !important;
+            padding: 13px !important;
+            border: 1px solid #cbd5e1 !important;
+            border-radius: 7px !important;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            background: white;
+            box-sizing: border-box !important;
+        }
+
+        .student-form input:focus,
+        .student-form select:focus,
+        .student-form textarea:focus {
+            outline: none;
+            border-color: #2563eb !important;
+        }
+
+        .student-form textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .student-form button {
+            background: #2563eb;
+            color: white;
+            padding: 14px 22px;
+            border: none;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .student-form button:hover {
+            background: #1d4ed8;
+        }
+
+        .form-heading {
+            margin-bottom: 20px;
+        }
+
+        .form-heading p {
+            color: #64748b;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">Edu<span>Manage</span></div>
+
+        <div class="menu-title">Main Menu</div>
+
+        <a href="{% url 'home' %}">Dashboard</a>
+        <a href="{% url 'students' %}" class="active">Students</a>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h2>Register Student</h2>
+                <p class="school-info">Add a new student record</p>
+            </div>
+
+            <div class="profile">School Administrator</div>
+        </header>
+
+        <section class="welcome">
+            <h1>New Student Registration</h1>
+            <p>Enter the student's information below.</p>
+        </section>
+
+        <section class="panel">
+
+            <div class="form-heading">
+                <h3>Student Information</h3>
+                <p>Fields marked as required must be completed.</p>
+            </div>
+
+            <form method="POST" class="student-form">
+
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label>Admission Number</label>
+                    <input type="text" name="admission_number" required>
+                </div>
+
+                <div class="form-group">
+                    <label>First Name</label>
+                    <input type="text" name="first_name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Last Name</label>
+                    <input type="text" name="last_name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Gender</label>
+                    <select name="gender" required>
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Date of Birth</label>
+                    <input type="date" name="date_of_birth" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Class</label>
+                    <input type="text" name="class_name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Guardian Name</label>
+                    <input type="text" name="guardian_name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Guardian Phone</label>
+                    <input type="tel" name="guardian_phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Home Address</label>
+                    <textarea name="address" required></textarea>
+                </div>
+
+                <button type="submit">
+                    Register Student
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

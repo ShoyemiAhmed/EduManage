@@ -1,0 +1,154 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Classes & Arms | EduManage</title>
+
+    <link rel="stylesheet" href="{% static 'core/style.css' %}">
+
+    <style>
+        .class-section {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            margin-top: 22px;
+        }
+
+        .class-section h3 {
+            color: #2563eb;
+            margin-bottom: 15px;
+        }
+
+        .arm-list {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .arm-item {
+            background: #eff6ff;
+            color: #1e40af;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .empty-message {
+            color: #64748b;
+            margin-top: 15px;
+        }
+
+        .add-arm-link {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+
+        .add-arm-link:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">Edu<span>Manage</span></div>
+
+        <div class="menu-title">Main Menu</div>
+
+        <a href="{% url 'home' %}">Dashboard</a>
+        <a href="{% url 'students' %}">Students</a>
+        <a href="{% url 'classes' %}">Classes</a>
+        <a href="{% url 'class_arms' %}" class="active">Classes & Arms</a>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h2>Classes & Arms</h2>
+                <p class="school-info">Manage class divisions in your school</p>
+            </div>
+
+            <div class="profile">School Administrator</div>
+        </header>
+
+        <section class="welcome">
+            <h1>Class Arms Management</h1>
+            <p>View and organise the arms created under each school class.</p>
+        </section>
+
+        <section>
+
+            <a href="{% url 'add_arm' %}" class="add-arm-link">
+                + Add New Arm
+            </a>
+
+            {% for school_class in classes %}
+
+                <div class="class-section">
+
+                    <h3>{{ school_class.name }}</h3>
+
+                    <div class="arm-list">
+
+                        {% for arm in school_class.arms.all %}
+
+                            <div class="arm-item" style="display: flex; align-items: center; gap: 12px;">
+
+                                   <span>{{ arm.name }}</span>
+
+                            <a href="{% url 'edit_arm' arm.id %}"
+                                style="background: #2563eb; color: white; padding: 6px 10px; border-radius: 5px; text-decoration: none; font-size: 12px;">
+                                  Edit
+                                 </a>
+
+                                 <a href="{% url 'delete_arm' arm.id %}"
+                                     style="background: #dc2626; color: white; padding: 6px 10px; border-radius: 5px; text-decoration: none; font-size: 12px;">
+                                     Delete
+                                     </a>
+
+                              </div>
+
+                        {% empty %}
+
+                            <p class="empty-message">
+                                No arms have been created for this class yet.
+                            </p>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <p class="empty-message">
+                    No school classes have been registered yet.
+                    Please create a class first.
+                </p>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
+

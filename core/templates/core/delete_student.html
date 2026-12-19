@@ -1,0 +1,132 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Delete Student | EduManage</title>
+
+    <link rel="stylesheet" href="{% static 'core/style.css' %}">
+
+    <style>
+        .delete-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 600px;
+            margin-top: 25px;
+        }
+
+        .delete-card h2 {
+            color: #dc2626;
+            margin-bottom: 15px;
+        }
+
+        .delete-card p {
+            color: #475569;
+            line-height: 1.7;
+        }
+
+        .delete-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 13px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .cancel-btn {
+            background: #e2e8f0;
+            color: #1e293b;
+            padding: 13px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">Edu<span>Manage</span></div>
+
+        <div class="menu-title">Main Menu</div>
+
+        <a href="{% url 'home' %}">Dashboard</a>
+        <a href="{% url 'students' %}" class="active">Students</a>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h2>Delete Student</h2>
+                <p class="school-info">Student record management</p>
+            </div>
+
+            <div class="profile">School Administrator</div>
+        </header>
+
+        <section class="welcome">
+            <h1>Confirm Deletion</h1>
+            <p>Please review this action carefully.</p>
+        </section>
+
+        <section class="delete-card">
+
+            <h2>Are you sure?</h2>
+
+            <p>
+                You are about to delete the student record belonging to:
+            </p>
+
+            <h3>
+                {{ student.first_name }} {{ student.last_name }}
+            </h3>
+
+            <p>
+                Admission Number: {{ student.admission_number }}
+            </p>
+
+            <p>
+                This action cannot be undone.
+            </p>
+
+            <div class="delete-actions">
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <button type="submit" class="delete-btn">
+                        Yes, Delete Student
+                    </button>
+                </form>
+
+                <a href="{% url 'student_profile' student.id %}"
+                   class="cancel-btn">
+                    Cancel
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

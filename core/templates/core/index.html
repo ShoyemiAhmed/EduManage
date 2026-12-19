@@ -1,0 +1,143 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduManage | School Dashboard</title>
+    <link rel="stylesheet" href="{% static 'core/style.css' %}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="logo">Edu<span>Manage</span></div>
+
+        <div class="menu-title">Main Menu</div>
+
+        <a href="{% url 'home' %}" class="active">Dashboard</a>
+        <a href="{% url 'students' %}">Students</a>
+        <a href="{% url 'classes' %}">Classes</a>
+        <a href="#">Teachers</a>
+        <a href="{% url 'class_arms' %}">Classes & Arms</a>
+        <a href="#">Subjects</a>
+
+        <div class="menu-title">Academic</div>
+
+        <a href="#">Attendance</a>
+        <a href="#">Examinations</a>
+        <a href="#">Results</a>
+
+        <div class="menu-title">Administration</div>
+
+        <a href="#">Fees & Payments</a>
+        <a href="#">Reports</a>
+        <a href="#">Settings</a>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h2>Dashboard</h2>
+                <p class="school-info">School Management System</p>
+            </div>
+
+            <div class="profile">
+                School Administrator
+            </div>
+        </header>
+
+        <section class="welcome">
+            <h1>Welcome to EduManage</h1>
+            <p>Here's an overview of your school's activities.</p>
+        </section>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>Total Students</p>
+                <h2>{{ total_students }}</h2>
+                <small>Registered students</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Teachers</p>
+                <h2>{{ total_teachers }}</h2>
+                <small>Registered teachers</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Classes</p>
+                <h2>{{ total_classes }}</h2>
+                <small>Available classes</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Attendance Today</p>
+                <h2>0</h2>
+                <small>Attendance records</small>
+            </div>
+
+        </section>
+
+        <section class="panels">
+
+            <div class="panel">
+                <h3>School Overview</h3>
+
+                <p>
+                    Welcome to your school administration dashboard.
+                    Manage students, teachers, academic activities
+                    and school records from one place.
+                </p>
+
+                <br>
+
+                <h3>Recent Activities</h3>
+
+                   {% for student in recent_students %}
+    <p>
+        New student registered:
+        <strong>{{ student.first_name }} {{ student.last_name }}</strong>
+        - {{ student.class_name }}
+    </p>
+{% empty %}
+    <p>No activities recorded yet.</p>
+{% endfor %}
+            </div>
+
+            <div class="panel">
+                <h3>Quick Actions</h3>
+
+                <a href="{% url 'students' %}" class="quick-link">
+                    + Register Student
+                </a>
+
+                <a href="#" class="quick-link">
+                    + Add Teacher
+                </a>
+
+                <a href="#" class="quick-link">
+                    + Create Class
+                </a>
+
+                <a href="#" class="quick-link">
+                    + Record Attendance
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

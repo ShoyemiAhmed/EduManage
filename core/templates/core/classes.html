@@ -1,0 +1,139 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Class Management | EduManage</title>
+
+    <link rel="stylesheet" href="{% static 'core/style.css' %}">
+
+    <style>
+        .class-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .class-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .class-card h3 {
+            color: #2563eb;
+            margin-bottom: 12px;
+        }
+
+        .class-card p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .class-count {
+            font-size: 25px;
+            font-weight: bold;
+            color: #1e293b;
+            margin-top: 15px;
+        }
+
+        .add-class-link {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">Edu<span>Manage</span></div>
+
+        <div class="menu-title">Main Menu</div>
+
+        <a href="{% url 'home' %}">Dashboard</a>
+        <a href="{% url 'students' %}">Students</a>
+        <a href="{% url 'classes' %}" class="active">Classes</a>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h2>Class Management</h2>
+                <p class="school-info">Manage your school's classes</p>
+            </div>
+
+            <div class="profile">School Administrator</div>
+        </header>
+
+        <section class="welcome">
+            <h1>School Classes</h1>
+            <p>View and organise your registered classes.</p>
+        </section>
+
+        <section class="panel">
+
+               <a href="{% url 'add_class' %}" class="add-class-link">
+                    + Add New Class
+                </a>
+
+            <div class="class-grid">
+
+                {% for school_class in classes %}
+
+                    <div class="class-card">
+
+                        <h3>{{ school_class.name }}</h3>
+
+                        <p>
+                            {{ school_class.description|default:"No description available." }}
+                        </p>
+
+                       <div class="class-count">
+                                Class
+                            </div>
+
+                        <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+
+                             <a href="{% url 'edit_class' school_class.id %}"
+                                style="background: #2563eb; color: white; padding: 9px 15px; border-radius: 6px; text-decoration: none;">
+                                Edit Class
+                            </a>
+
+                         <a href="{% url 'delete_class' school_class.id %}"
+                            style="background: #dc2626; color: white; padding: 9px 15px; border-radius: 6px; text-decoration: none;">
+                            Delete Class
+                        </a>
+
+                        </div>
+
+                    </div>
+
+                {% empty %}
+
+                    <p>No classes have been created yet.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

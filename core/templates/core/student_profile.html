@@ -1,0 +1,188 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Profile | EduManage</title>
+
+    <link rel="stylesheet" href="{% static 'core/style.css' %}">
+
+    <style>
+        .profile-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .profile-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .profile-heading h2 {
+            color: #1e293b;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .profile-item {
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 12px;
+        }
+
+        .profile-item small {
+            display: block;
+            color: #64748b;
+            margin-bottom: 7px;
+        }
+
+        .profile-item strong {
+            color: #1e293b;
+            font-size: 15px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        @media(max-width: 600px) {
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">Edu<span>Manage</span></div>
+
+        <div class="menu-title">Main Menu</div>
+
+        <a href="{% url 'home' %}">Dashboard</a>
+        <a href="{% url 'students' %}" class="active">Students</a>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h2>Student Profile</h2>
+                <p class="school-info">Complete student information</p>
+            </div>
+
+            <div class="profile">School Administrator</div>
+        </header>
+
+        <section class="welcome">
+            <h1>{{ student.first_name }} {{ student.last_name }}</h1>
+            <p>Student record and personal details</p>
+        </section>
+
+        <section class="profile-card">
+
+            <div class="profile-heading">
+                <h2>Personal Information</h2>
+                <span>{{ student.admission_number }}</span>
+            </div>
+
+            <div class="profile-grid">
+
+                <div class="profile-item">
+                    <small>First Name</small>
+                    <strong>{{ student.first_name }}</strong>
+                </div>
+
+                <div class="profile-item">
+                    <small>Last Name</small>
+                    <strong>{{ student.last_name }}</strong>
+                </div>
+
+                <div class="profile-item">
+                    <small>Gender</small>
+                    <strong>{{ student.gender }}</strong>
+                </div>
+
+                <div class="profile-item">
+                    <small>Date of Birth</small>
+                    <strong>{{ student.date_of_birth }}</strong>
+                </div>
+
+                <div class="profile-item">
+                    <small>Class</small>
+                    <strong>{{ student.class_name }}</strong>
+                </div>
+
+                <div class="profile-item">
+                    <small>Admission Number</small>
+                    <strong>{{ student.admission_number }}</strong>
+                </div>
+
+                <div class="profile-item">
+                    <small>Guardian Name</small>
+                    <strong>{{ student.guardian_name }}</strong>
+                </div>
+
+                <div class="profile-item">
+                    <small>Guardian Phone</small>
+                    <strong>{{ student.guardian_phone }}</strong>
+                </div>
+
+                <div class="profile-item">
+                    <small>Home Address</small>
+                    <strong>{{ student.address }}</strong>
+                </div>
+
+                <div class="profile-item">
+                    <small>Date Registered</small>
+                    <strong>{{ student.date_registered|date:"d M Y, h:i A" }}</strong>
+                </div>
+
+            </div>
+
+            
+             <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-top: 25px;">
+
+                <a href="{% url 'edit_student' student.id %}"
+                  style="background: #2563eb; color: white; padding: 12px 20px; border-radius: 7px; text-decoration: none;">
+                   Edit Student
+                </a>
+
+               <a href="{% url 'delete_student' student.id %}"
+               style="background: #dc2626; color: white; padding: 12px 20px; border-radius: 7px; text-decoration: none;">
+            Delete Student
+            </a>
+
+    <a href="{% url 'students' %}" class="back-link">
+        ← Back to Students
+    </a>
+
+</div>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

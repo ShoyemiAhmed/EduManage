@@ -1,0 +1,154 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students | EduManage</title>
+    <link rel="stylesheet" href="{% static 'core/style.css' %}">
+
+    <style>
+        .filter-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .filter-form input,
+        .filter-form select {
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            min-width: 180px;
+        }
+
+        .filter-form button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .student-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .student-table th,
+        .student-table td {
+            padding: 13px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+        }
+
+        .student-table th {
+            background: #f1f5f9;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">Edu<span>Manage</span></div>
+        <div class="menu-title">Main Menu</div>
+        <a href="{% url 'home' %}">Dashboard</a>
+        <a href="{% url 'students' %}" class="active">Students</a>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h2>Students</h2>
+                <p class="school-info">Manage student records</p>
+            </div>
+            <div class="profile">School Administrator</div>
+        </header>
+
+        <section class="welcome">
+            <h1>Student Management</h1>
+            <p>Search, filter and manage registered students.</p>
+        </section>
+
+        <section class="panel">
+
+            <a href="{% url 'add_student' %}" class="quick-link">
+                + Register New Student
+            </a>
+
+            <form method="GET" class="filter-form">
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search name or admission number"
+                    value="{{ search_query }}"
+                >
+
+                <select name="class_name">
+                    <option value="">All Classes</option>
+
+                    {% for class in classes %}
+                        <option value="{{ class }}"
+                            {% if class_filter == class %}selected{% endif %}>
+                            {{ class }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit">Search / Filter</button>
+
+            </form>
+
+            <div class="table-wrapper">
+                <table class="student-table">
+                    <thead>
+                        <tr>
+                            <th>Admission No.</th>
+                            <th>Student Name</th>
+                            <th>Gender</th>
+                            <th>Class</th>
+                            <th>Guardian</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for student in students %}
+                        <tr>
+                            <td>{{ student.admission_number }}</td>
+                            <td>
+                               <a href="{% url 'student_profile' student.id %}">
+                                 {{ student.first_name }} {{ student.last_name }}
+                               </a>
+                            </td>
+                            <td>{{ student.gender }}</td>
+                            <td>{{ student.class_name }}</td>
+                            <td>{{ student.guardian_name }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5">No students found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+</body>
+</html>
+

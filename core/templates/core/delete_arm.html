@@ -1,0 +1,36 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Arm | EduManage</title>
+    <link rel="stylesheet" href="{% static 'core/style.css' %}">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Delete Class Arm</h2>
+
+        <p>
+            Are you sure you want to delete
+            <strong>{{ arm.name }}</strong>
+            from <strong>{{ arm.school_class.name }}</strong>?
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <button type="submit" style="background: #dc2626; color: white; padding: 10px 18px; border: none; border-radius: 5px; cursor: pointer;">
+                Yes, Delete Arm
+            </button>
+
+            <a href="{% url 'class_arms' %}">
+                Cancel
+            </a>
+        </form>
+    </div>
+
+</body>
+</html>
